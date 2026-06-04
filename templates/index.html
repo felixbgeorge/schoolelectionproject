@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Election System</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="cursor-glow"></div>
+    <div id="cursor-light"></div>
+
+    <!-- Logo Area -->
+     <div class="bg-glow"></div>
+
+    <div class="hero-text">
+
+        <h1>ITS</h1>
+
+        <p>Voting Time !</p>
+
+    </div>
+
+    <!-- Buttons -->
+
+    <div class="button-container">
+
+        <a href="/admin">
+
+            <button class="main-btn">
+                Admin
+            </button>
+
+        </a>
+
+        <a href="/user">
+
+            <button class="main-btn">
+                User
+            </button>
+
+        </a>
+
+    </div>
+<script>
+
+    const light = document.getElementById("cursor-light");
+
+    document.addEventListener("mousemove", (e) => {
+
+        light.style.left = e.clientX + "px";
+
+        light.style.top = e.clientY + "px";
+
+    });
+
+</script>
+</body>
+
+</html>

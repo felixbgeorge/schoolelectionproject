@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vote Page</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="cursor-glow"></div>
+    <div id="cursor-light"></div>
+
+    <div class="vote-container">
+
+        <!-- Title -->
+
+        <h1 class="vote-title">
+
+            Select a candidate to vote !
+
+        </h1>
+
+        <!-- Form -->
+
+        <form method="POST"
+              action="/submit_vote">
+
+            <!-- Hidden Values -->
+
+            <input type="hidden"
+                   name="student_name"
+                   value="{{ student_name }}">
+
+            <input type="hidden"
+                   name="roll"
+                   value="{{ roll }}">
+
+            <input type="hidden"
+                   name="class_name"
+                   value="{{ class_name }}">
+
+            <!-- Candidate Cards -->
+
+            {% for candidate in candidates %}
+
+            <label class="candidate-card">
+
+                <div class="candidate-info">
+
+                    <span>
+
+                        {{ candidate[1] }}
+
+                    </span>
+
+                    <div class="line"></div>
+
+                    <span>
+
+                        Class {{ candidate[2] }}
+
+                    </span>
+
+                </div>
+
+                <input type="radio"
+                       name="candidate_id"
+                       value="{{ candidate[0] }}"
+                       required>
+
+                <span class="custom-radio"></span>
+
+            </label>
+
+            {% endfor %}
+
+            <!-- Vote Button -->
+
+            <button type="submit"
+                    class="vote-btn">
+
+                Vote
+
+            </button>
+
+        </form>
+
+    </div>
+<script>
+
+    const light = document.getElementById("cursor-light");
+
+    document.addEventListener("mousemove", (e) => {
+
+        light.style.left = e.clientX + "px";
+
+        light.style.top = e.clientY + "px";
+
+    });
+
+</script>
+</body>
+
+</html>

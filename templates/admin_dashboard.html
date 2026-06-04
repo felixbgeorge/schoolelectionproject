@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="cursor-glow"></div>
+    <div id="cursor-light"></div>
+
+    <div class="dashboard-container">
+
+        <!-- Title -->
+
+        <h1 class="dashboard-title">
+
+            Admin Dashboard
+
+        </h1>
+
+        <!-- Form -->
+
+        <form method="POST"
+              action="/dashboard"
+              class="candidate-form">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Name"
+                   class="dashboard-input">
+
+            <input type="text"
+                   name="class_name"
+                   placeholder="Class"
+                   class="dashboard-input">
+
+            <input type="text"
+                   name="roll"
+                   placeholder="Roll Number"
+                   class="dashboard-input">
+
+            <button type="submit"
+                    class="add-btn">
+
+                Add Candidate
+
+            </button>
+
+        </form>
+
+        <!-- Success Message -->
+
+        {% if message %}
+
+        <h3 class="success-message">
+            {{ message }}
+        </h3>
+
+        {% endif %}
+
+        <!-- Divider -->
+
+        <hr class="divider">
+
+        <!-- Candidate List -->
+
+        <h2 class="candidate-title">
+
+            Candidate List
+
+        </h2>
+
+        <!-- Table -->
+
+        <table class="candidate-table">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Roll No.</th>
+                <th>Vote</th>
+                <th>Delete</th>
+
+            </tr>
+
+            {% for candidate in candidates %}
+
+            <tr>
+
+                <td>{{ loop.index }}</td>
+                <td>{{ candidate[1] }}</td>
+                <td>{{ candidate[2] }}</td>
+                <td>{{ candidate[3] }}</td>
+                <td>{{ candidate[4] }}</td>
+
+                <td>
+
+                    <a href="/delete/{{ candidate[0] }}">
+
+                        <button class="delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+<script>
+
+    const light = document.getElementById("cursor-light");
+
+    document.addEventListener("mousemove", (e) => {
+
+        light.style.left = e.clientX + "px";
+
+        light.style.top = e.clientY + "px";
+
+    });
+
+</script>
+</body>
+
+</html>
